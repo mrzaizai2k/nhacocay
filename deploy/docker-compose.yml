@@ -1,6 +1,6 @@
-# Nhà Có Cây site, served behind the zailabs gateway at https://nha-co-cay.zailabs.vn
+# Nhà Có Cây site, served behind the zailabs gateway at https://nhacocay.zailabs.vn
 #
-#   Cloudflare ─► cloudflared ─► zailabs gateway ─► client-nha-co-cay (this)
+#   Cloudflare ─► cloudflared ─► zailabs gateway ─► client-nhacocay (this)
 #
 # Needs the zailabs stack running first: it creates the shared `zailabs-edge` network.
 # The gateway routes <slug>.zailabs.vn to the container reachable as `client-<slug>`.
@@ -10,21 +10,21 @@
 #
 # On your machine (next to the zailabs local stack):
 #   docker compose --env-file deploy/local.env -f deploy/docker-compose.yml up -d --build
-#   http://nha-co-cay.zailabs.localhost:8088
+#   http://nhacocay.zailabs.localhost:8088
 #
-name: nha-co-cay
+name: nhacocay
 
 services:
   site:
-    image: ${IMAGE_REGISTRY:-ghcr.io/mrzaizai2k}/nha-co-cay:${IMAGE_TAG:-latest}
+    image: ${IMAGE_REGISTRY:-ghcr.io/mrzaizai2k}/nhacocay:${IMAGE_TAG:-latest}
     build:
       context: ..
       args:
-        VITE_SITE_URL: ${SITE_URL:-https://nha-co-cay.zailabs.vn}
+        VITE_SITE_URL: ${SITE_URL:-https://nhacocay.zailabs.vn}
         VITE_NOINDEX: ${NOINDEX:-true}
         VITE_DEMO: ${DEMO:-true}
         VITE_ZAILABS_URL: ${ZAILABS_URL:-https://zailabs.vn}
-    container_name: client-nha-co-cay
+    container_name: client-nhacocay
     read_only: true
     security_opt:
       - no-new-privileges:true
@@ -41,7 +41,7 @@ services:
     networks:
       zailabs-edge:
         aliases:
-          - client-nha-co-cay
+          - client-nhacocay
     deploy:
       resources:
         limits:

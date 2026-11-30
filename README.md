@@ -1,8 +1,8 @@
 # Nhà Có Cây: website
 
 Website for **Nhà Có Cây**, a little plant shop at 09 Lữ Gia, Quy Nhơn, built by ZaiLabs. Served at
-`https://nha-co-cay.zailabs.vn` behind the zailabs gateway. Keep this repo **private**: it holds the
-shop's address, phone and photos.
+`https://nhacocay.zailabs.vn` behind the zailabs gateway. The repo holds the
+shop's address, phone and photos (all from the shop's public fanpage).
 
 **Status: pitch demo.** Not yet approved by the owner, so every page is `noindex` and shows the
 "Bản demo website" ribbon. Photos and prices come from the shop's fanpage.
@@ -15,7 +15,7 @@ shop's address, phone and photos.
 | Rendering | `ssr: false` + `prerender`: `/` (Vietnamese), `/en` (English) and `/404` are static HTML |
 | Content | JSON files in `content/`, validated with zod at build time |
 | Styling | CSS Modules + tokens (`app/styles/tokens.css`), self-hosted woff2 fonts (Baloo 2, Patrick Hand, Be Vietnam Pro) |
-| Serving | nginx-unprivileged container `client-nha-co-cay` on the shared `zailabs-edge` network |
+| Serving | nginx-unprivileged container `client-nhacocay` on the shared `zailabs-edge` network |
 
 ## The basket (no checkout)
 
@@ -66,7 +66,7 @@ npm run verify     # typecheck → build (validates content) → HTML checks; sa
 
 | Variable | Default | When the owner goes live |
 |---|---|---|
-| `VITE_SITE_URL` | `https://nha-co-cay.zailabs.vn` | their own domain, if any |
+| `VITE_SITE_URL` | `https://nhacocay.zailabs.vn` | their own domain, if any |
 | `VITE_NOINDEX` | `true` (meta robots + `X-Robots-Tag`) | `false` |
 | `VITE_DEMO` | `true` (demo ribbon, "Web demo bởi zailabs") | `false` |
 | `VITE_ZAILABS_URL` | `https://zailabs.vn` | |
@@ -74,13 +74,13 @@ npm run verify     # typecheck → build (validates content) → HTML checks; sa
 ## Deploy
 
 The zailabs stack must be running first (it owns the `zailabs-edge` network and the gateway). The
-gateway sends `nha-co-cay.zailabs.vn` to the container named `client-nha-co-cay`. zailabs'
+gateway sends `nhacocay.zailabs.vn` to the container named `client-nhacocay`. zailabs'
 `scripts/v1-up.sh` starts this repo too (it is listed in zailabs `clients.list`).
 
 ```bash
 docker compose -f deploy/docker-compose.yml up -d --build                               # production
 docker compose --env-file deploy/local.env -f deploy/docker-compose.yml up -d --build   # local
-# → http://nha-co-cay.zailabs.localhost:8088
+# → http://nhacocay.zailabs.localhost:8088
 ```
 
 `docs/original/index.html` is the hand-written single-file demo this site was rebuilt from.

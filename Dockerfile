@@ -5,7 +5,7 @@ WORKDIR /app
 COPY package.json package-lock.json ./
 RUN npm ci --no-audit --no-fund
 COPY . .
-ARG VITE_SITE_URL=https://nha-co-cay.zailabs.vn
+ARG VITE_SITE_URL=https://nhacocay.zailabs.vn
 # Pitch demo: keep search engines out and show the "Bản demo" ribbon.
 # When the owner goes live on their own domain: VITE_NOINDEX=false VITE_DEMO=false.
 ARG VITE_NOINDEX=true

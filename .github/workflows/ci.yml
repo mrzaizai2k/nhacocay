@@ -41,9 +41,9 @@ jobs:
     steps:
       - uses: actions/checkout@v5
       - name: Build
-        run: docker build -t nha-co-cay:ci .
+        run: docker build -t nhacocay:ci .
       - name: Run (read-only, like production)
-        run: docker run -d --name site -p 127.0.0.1:8099:8080 --read-only --tmpfs /tmp --cap-drop ALL nha-co-cay:ci
+        run: docker run -d --name site -p 127.0.0.1:8099:8080 --read-only --tmpfs /tmp --cap-drop ALL nhacocay:ci
       - name: Smoke test
         run: |
           for i in $(seq 1 30); do curl -fsS "$BASE/healthz" >/dev/null && break; sleep 1; done
