@@ -1,0 +1,17 @@
+{
+  "$schema": "./schema.json#/$defs/site",
+  "name": "Nhà Có Cây",
+  "slogan": "A little plant shop in Quy Nhơn",
+  "address": {
+    "street": "09 Lữ Gia",
+    "locality": "Quy Nhơn Nam",
+    "region": "Gia Lai",
+    "country": "VN"
+  },
+  "mapsUrl": "https://www.google.com/maps/search/?api=1&query=09+L%E1%BB%AF+Gia%2C+Quy+Nh%C6%A1n",
+  "phone": { "display": "097 555 9768", "number": "0975559768", "zalo": true },
+  "messenger": "https://m.me/nhacocay.quynhon",
+  "facebook": "https://www.facebook.com/nhacocay.quynhon",
+  "hours": { "opens": "08:00", "closes": "18:30" },
+  "copyrightYear": 2026
+}

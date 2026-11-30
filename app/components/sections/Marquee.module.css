@@ -1,0 +1,31 @@
+.marq {
+  background: var(--green);
+  color: #fff;
+  overflow: hidden;
+  white-space: nowrap;
+  padding: 14px 0;
+  transform: rotate(-1deg);
+  margin: 0 -10px;
+}
+.marq > div {
+  display: inline-block;
+  animation: mq 30s linear infinite;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 1.3rem;
+}
+.marq i {
+  font-style: normal;
+  margin: 0 22px;
+  color: var(--butter);
+}
+@keyframes mq {
+  to {
+    transform: translateX(-50%);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .marq > div {
+    animation: none;
+  }
+}

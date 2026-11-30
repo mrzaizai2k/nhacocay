@@ -1,0 +1,158 @@
+{
+  "$schema": "./schema.json#/$defs/media",
+  "images": {
+    "logo": {
+      "src": "/brand/logo-192.webp",
+      "alt": {
+        "vi": "Logo Nhà Có Cây",
+        "en": "Nhà Có Cây logo"
+      },
+      "width": 192,
+      "height": 192
+    },
+    "phomai": {
+      "src": "/img/phomai.webp",
+      "alt": {
+        "vi": "Xương rồng Phô Mai trồng trong chậu gà vàng, cắm bảng nhỏ “have a nice day”",
+        "en": "Cheese cactus in a yellow chick pot with a tiny “have a nice day” sign"
+      },
+      "width": 608,
+      "height": 760
+    },
+    "tim-ga": {
+      "src": "/img/tim-ga.webp",
+      "alt": {
+        "vi": "Lá tim may mắn (sweetheart hoya) trong chậu gà vàng",
+        "en": "Lucky heart leaf (sweetheart hoya) in a yellow chick pot"
+      },
+      "width": 608,
+      "height": 760
+    },
+    "tim-hong": {
+      "src": "/img/tim-hong.webp",
+      "alt": {
+        "vi": "Lá tim may mắn trong chậu hồng, có chú thỏ nhỏ trang trí",
+        "en": "Lucky heart leaf in a pink pot with a little bunny figure"
+      },
+      "width": 608,
+      "height": 760
+    },
+    "mix-cun": {
+      "src": "/img/mix-cun.webp",
+      "alt": {
+        "vi": "Set sen đá mix trong chậu hình chú cún corgi",
+        "en": "Mixed succulent set in a corgi-shaped pot"
+      },
+      "width": 608,
+      "height": 760
+    },
+    "mix-hong": {
+      "src": "/img/mix-hong.webp",
+      "alt": {
+        "vi": "Sen đá và xương rồng phối sẵn trong chậu dài màu hồng",
+        "en": "Succulents and cacti arranged in a long pink planter"
+      },
+      "width": 608,
+      "height": 760
+    },
+    "mini": {
+      "src": "/img/mini.webp",
+      "alt": {
+        "vi": "Sen đá mini trong chậu heo hồng và chậu cáo cam",
+        "en": "Mini succulents in pink piggy pots and orange fox pots"
+      },
+      "width": 608,
+      "height": 760
+    },
+    "thanhson": {
+      "src": "/img/thanhson.webp",
+      "alt": {
+        "vi": "Một khay xương rồng Thanh Sơn nhỏ",
+        "en": "A tray of small Thanh Sơn cacti"
+      },
+      "width": 608,
+      "height": 760
+    },
+    "dualhau": {
+      "src": "/img/dualhau.webp",
+      "alt": {
+        "vi": "Cây lá sọc dưa hấu trong chậu gà vàng",
+        "en": "Watermelon peperomia in a yellow chick pot"
+      },
+      "width": 608,
+      "height": 760
+    },
+    "devuong": {
+      "src": "/img/devuong.webp",
+      "alt": {
+        "vi": "Cây đế vương Kim Cương lá sọc trắng trong chậu xanh",
+        "en": "White-striped Philodendron Birkin in a sage pot"
+      },
+      "width": 608,
+      "height": 760
+    },
+    "quanam": {
+      "src": "/img/quanam.webp",
+      "alt": {
+        "vi": "Cây Môn Quan Âm (Alocasia Polly) trong chậu vàng",
+        "en": "Alocasia Polly in a gold pot"
+      },
+      "width": 608,
+      "height": 760
+    },
+    "trauba": {
+      "src": "/img/trauba.webp",
+      "alt": {
+        "vi": "Ba chậu trầu bà: trầu bà xanh, trầu bà lỗ và trầu bà sữa",
+        "en": "Three pothos plants: green pothos, Swiss cheese vine and marble pothos"
+      },
+      "width": 608,
+      "height": 760
+    },
+    "vanphong": {
+      "src": "/img/vanphong.webp",
+      "alt": {
+        "vi": "Cây văn phòng: đế vương kim cương, cây hạnh phúc và ngọc ngân",
+        "en": "Office plants: Philodendron Birkin, China doll tree and Aglaonema"
+      },
+      "width": 608,
+      "height": 760
+    },
+    "season-1": {
+      "src": "/img/season-1.webp",
+      "alt": {
+        "vi": "Combo yêu nước: sen đá trong chậu hồng chữ Vietnamese, cắm cờ nhỏ",
+        "en": "Patriotic combo: succulent in a pink “Vietnamese” pot with a small flag"
+      },
+      "width": 608,
+      "height": 760
+    },
+    "season-2": {
+      "src": "/img/season-2.webp",
+      "alt": {
+        "vi": "Combo yêu nước: lá tim trong chậu xanh chữ Tự hào Việt Nam",
+        "en": "Patriotic combo: heart leaf in a blue “Tự hào Việt Nam” pot"
+      },
+      "width": 608,
+      "height": 760
+    },
+    "season-3": {
+      "src": "/img/season-3.webp",
+      "alt": {
+        "vi": "Combo yêu nước: sen đá trong chậu đỏ sao vàng",
+        "en": "Patriotic combo: succulent in a red pot with a yellow star"
+      },
+      "width": 608,
+      "height": 760
+    },
+    "shelf": {
+      "src": "/img/shelf.webp",
+      "alt": {
+        "vi": "Kệ cây mini ở tiệm Nhà Có Cây",
+        "en": "Shelf of mini plants at the Nhà Có Cây shop"
+      },
+      "width": 760,
+      "height": 427
+    }
+  }
+}

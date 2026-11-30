@@ -1,0 +1,70 @@
+{
+  "$schema": "./schema.json#/$defs/sections",
+  "order": ["hero", "marquee", "shop", "gifts", "care", "visit"],
+  "anchors": {
+    "shop": "cua-hang",
+    "gifts": "qua-tang",
+    "care": "cham-cay",
+    "visit": "ghe-tiem"
+  },
+  "nav": ["shop", "gifts", "care", "visit"],
+  "hero": { "collage": ["phomai", "mix-cun", "tim-ga"] },
+  "products": [
+    { "id": "phomai", "media": "phomai", "categories": ["succ", "gift"], "badge": "chau-ga", "variants": [{ "id": "chau-ga", "price": 100000 }] },
+    { "id": "tim-ga", "media": "tim-ga", "categories": ["succ", "gift"], "badge": "qua-xinh", "variants": [{ "id": "chau-ga", "price": 100000 }] },
+    { "id": "tim-hong", "media": "tim-hong", "categories": ["succ", "gift"], "variants": [{ "id": "chau-hong", "price": 80000 }] },
+    { "id": "mix-cun", "media": "mix-cun", "categories": ["succ", "gift"], "badge": "set-mix", "variants": [{ "id": "set-mix", "price": 110000 }] },
+    { "id": "mix-hong", "media": "mix-hong", "categories": ["succ"], "variants": [{ "id": "set-mix", "price": 110000 }] },
+    {
+      "id": "mini",
+      "media": "mini",
+      "categories": ["succ", "gift"],
+      "variants": [
+        { "id": "chau-cao", "price": 60000 },
+        { "id": "chau-heo", "price": 80000 }
+      ]
+    },
+    { "id": "thanhson", "media": "thanhson", "categories": ["succ"], "badge": "gia-mem", "variants": [{ "id": "mot-cay", "price": 35000 }] },
+    { "id": "dualhau", "media": "dualhau", "categories": ["desk", "gift"], "variants": [{ "id": "cay-chau-ga", "price": 130000 }] },
+    { "id": "devuong", "media": "devuong", "categories": ["desk"], "variants": [{ "id": "cay-chau", "price": 130000 }] },
+    { "id": "quanam", "media": "quanam", "categories": ["desk"], "variants": [{ "id": "cay-chau", "price": 155000 }] },
+    {
+      "id": "trauba",
+      "media": "trauba",
+      "categories": ["desk"],
+      "variants": [
+        { "id": "sua", "price": 105000 },
+        { "id": "lo", "price": 140000 },
+        { "id": "xanh", "price": 150000 }
+      ]
+    },
+    {
+      "id": "vanphong",
+      "media": "vanphong",
+      "categories": ["desk", "gift"],
+      "variants": [
+        { "id": "de-vuong", "price": 120000 },
+        { "id": "hanh-phuc", "price": 180000 },
+        { "id": "ngoc-ngan", "price": 185000 }
+      ]
+    }
+  ],
+  "giftBagPrice": 10000,
+  "gifts": {
+    "occasions": [
+      { "id": "teachers", "icon": "🍎" },
+      { "id": "women", "icon": "🌷" },
+      { "id": "graduation", "icon": "🎓" },
+      { "id": "birthday", "icon": "🎂" },
+      { "id": "team", "icon": "🏢" },
+      { "id": "opening", "icon": "✨" }
+    ],
+    "season": ["season-1", "season-2", "season-3"]
+  },
+  "care": [
+    { "id": "succ", "icon": "🌵", "background": "mint", "tipIcons": ["☀️", "💧", "🚫"] },
+    { "id": "hoya", "icon": "💚", "background": "pink", "tipIcons": ["🌤️", "💧", "🐢"] },
+    { "id": "desk", "icon": "🪴", "background": "butter", "tipIcons": ["💡", "💧", "🍃"] }
+  ],
+  "visit": { "photo": "shelf" }
+}

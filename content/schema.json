@@ -1,0 +1,1187 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Nhà Có Cây site content",
+  "$defs": {
+    "site": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "type": "object",
+      "properties": {
+        "$schema": {
+          "type": "string"
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1
+        },
+        "slogan": {
+          "type": "string",
+          "minLength": 1
+        },
+        "address": {
+          "type": "object",
+          "properties": {
+            "street": {
+              "type": "string",
+              "minLength": 1
+            },
+            "locality": {
+              "type": "string",
+              "minLength": 1
+            },
+            "region": {
+              "type": "string",
+              "minLength": 1
+            },
+            "country": {
+              "type": "string",
+              "minLength": 2,
+              "maxLength": 2
+            }
+          },
+          "required": [
+            "street",
+            "locality",
+            "region",
+            "country"
+          ],
+          "additionalProperties": false
+        },
+        "mapsUrl": {
+          "type": "string",
+          "format": "uri"
+        },
+        "phone": {
+          "type": "object",
+          "properties": {
+            "display": {
+              "type": "string",
+              "minLength": 1
+            },
+            "number": {
+              "type": "string",
+              "pattern": "^\\+?\\d{9,12}$"
+            },
+            "zalo": {
+              "type": "boolean"
+            }
+          },
+          "required": [
+            "display",
+            "number",
+            "zalo"
+          ],
+          "additionalProperties": false
+        },
+        "messenger": {
+          "type": "string",
+          "format": "uri"
+        },
+        "facebook": {
+          "type": "string",
+          "format": "uri"
+        },
+        "hours": {
+          "type": "object",
+          "properties": {
+            "opens": {
+              "type": "string",
+              "pattern": "^\\d{2}:\\d{2}$"
+            },
+            "closes": {
+              "type": "string",
+              "pattern": "^\\d{2}:\\d{2}$"
+            }
+          },
+          "required": [
+            "opens",
+            "closes"
+          ],
+          "additionalProperties": false
+        },
+        "copyrightYear": {
+          "type": "integer",
+          "minimum": -9007199254740991,
+          "maximum": 9007199254740991
+        }
+      },
+      "required": [
+        "name",
+        "slogan",
+        "address",
+        "mapsUrl",
+        "phone",
+        "messenger",
+        "facebook",
+        "hours",
+        "copyrightYear"
+      ],
+      "additionalProperties": false
+    },
+    "media": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "type": "object",
+      "properties": {
+        "$schema": {
+          "type": "string"
+        },
+        "images": {
+          "type": "object",
+          "propertyNames": {
+            "type": "string",
+            "pattern": "^[a-z0-9-]+$|^[a-z][a-zA-Z0-9]*$"
+          },
+          "additionalProperties": {
+            "type": "object",
+            "properties": {
+              "src": {
+                "type": "string",
+                "pattern": "^\\/[\\w./-]+\\.(webp|png|jpe?g|avif|svg)$"
+              },
+              "alt": {
+                "type": "object",
+                "properties": {
+                  "vi": {
+                    "type": "string"
+                  },
+                  "en": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "vi",
+                  "en"
+                ],
+                "additionalProperties": false
+              },
+              "width": {
+                "type": "integer",
+                "exclusiveMinimum": 0,
+                "maximum": 9007199254740991
+              },
+              "height": {
+                "type": "integer",
+                "exclusiveMinimum": 0,
+                "maximum": 9007199254740991
+              },
+              "variants": {
+                "type": "array",
+                "items": {
+                  "type": "integer",
+                  "exclusiveMinimum": 0,
+                  "maximum": 9007199254740991
+                }
+              }
+            },
+            "required": [
+              "src",
+              "alt"
+            ],
+            "additionalProperties": false
+          }
+        }
+      },
+      "required": [
+        "images"
+      ],
+      "additionalProperties": false
+    },
+    "sections": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "type": "object",
+      "properties": {
+        "$schema": {
+          "type": "string"
+        },
+        "order": {
+          "minItems": 1,
+          "type": "array",
+          "items": {
+            "type": "string",
+            "enum": [
+              "hero",
+              "marquee",
+              "shop",
+              "gifts",
+              "care",
+              "visit"
+            ]
+          }
+        },
+        "anchors": {
+          "type": "object",
+          "propertyNames": {
+            "type": "string",
+            "enum": [
+              "shop",
+              "gifts",
+              "care",
+              "visit"
+            ]
+          },
+          "additionalProperties": {
+            "type": "string",
+            "pattern": "^[a-z0-9-]+$"
+          },
+          "required": [
+            "shop",
+            "gifts",
+            "care",
+            "visit"
+          ]
+        },
+        "nav": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "enum": [
+              "shop",
+              "gifts",
+              "care",
+              "visit"
+            ]
+          }
+        },
+        "hero": {
+          "type": "object",
+          "properties": {
+            "collage": {
+              "type": "array",
+              "prefixItems": [
+                {
+                  "type": "string",
+                  "pattern": "^[a-z0-9-]+$|^[a-z][a-zA-Z0-9]*$"
+                },
+                {
+                  "type": "string",
+                  "pattern": "^[a-z0-9-]+$|^[a-z][a-zA-Z0-9]*$"
+                },
+                {
+                  "type": "string",
+                  "pattern": "^[a-z0-9-]+$|^[a-z][a-zA-Z0-9]*$"
+                }
+              ],
+              "items": false,
+              "minItems": 3,
+              "maxItems": 3
+            }
+          },
+          "required": [
+            "collage"
+          ],
+          "additionalProperties": false
+        },
+        "products": {
+          "minItems": 1,
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "id": {
+                "type": "string",
+                "pattern": "^[a-z0-9-]+$|^[a-z][a-zA-Z0-9]*$"
+              },
+              "media": {
+                "type": "string",
+                "pattern": "^[a-z0-9-]+$|^[a-z][a-zA-Z0-9]*$"
+              },
+              "categories": {
+                "minItems": 1,
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "enum": [
+                    "succ",
+                    "desk",
+                    "gift"
+                  ]
+                }
+              },
+              "badge": {
+                "type": "string",
+                "pattern": "^[a-z0-9-]+$|^[a-z][a-zA-Z0-9]*$"
+              },
+              "variants": {
+                "minItems": 1,
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "id": {
+                      "type": "string",
+                      "pattern": "^[a-z0-9-]+$|^[a-z][a-zA-Z0-9]*$"
+                    },
+                    "price": {
+                      "type": "integer",
+                      "exclusiveMinimum": 0,
+                      "maximum": 9007199254740991
+                    }
+                  },
+                  "required": [
+                    "id",
+                    "price"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            },
+            "required": [
+              "id",
+              "media",
+              "categories",
+              "variants"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "giftBagPrice": {
+          "type": "integer",
+          "exclusiveMinimum": 0,
+          "maximum": 9007199254740991
+        },
+        "gifts": {
+          "type": "object",
+          "properties": {
+            "occasions": {
+              "minItems": 1,
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "id": {
+                    "type": "string",
+                    "pattern": "^[a-z0-9-]+$|^[a-z][a-zA-Z0-9]*$"
+                  },
+                  "icon": {
+                    "type": "string",
+                    "minLength": 1
+                  }
+                },
+                "required": [
+                  "id",
+                  "icon"
+                ],
+                "additionalProperties": false
+              }
+            },
+            "season": {
+              "minItems": 3,
+              "maxItems": 3,
+              "type": "array",
+              "items": {
+                "type": "string",
+                "pattern": "^[a-z0-9-]+$|^[a-z][a-zA-Z0-9]*$"
+              }
+            }
+          },
+          "required": [
+            "occasions",
+            "season"
+          ],
+          "additionalProperties": false
+        },
+        "care": {
+          "minItems": 1,
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "id": {
+                "type": "string",
+                "pattern": "^[a-z0-9-]+$|^[a-z][a-zA-Z0-9]*$"
+              },
+              "icon": {
+                "type": "string",
+                "minLength": 1
+              },
+              "background": {
+                "type": "string",
+                "enum": [
+                  "mint",
+                  "pink",
+                  "butter"
+                ]
+              },
+              "tipIcons": {
+                "minItems": 1,
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "minLength": 1
+                }
+              }
+            },
+            "required": [
+              "id",
+              "icon",
+              "background",
+              "tipIcons"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "visit": {
+          "type": "object",
+          "properties": {
+            "photo": {
+              "type": "string",
+              "pattern": "^[a-z0-9-]+$|^[a-z][a-zA-Z0-9]*$"
+            }
+          },
+          "required": [
+            "photo"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "order",
+        "anchors",
+        "nav",
+        "hero",
+        "products",
+        "giftBagPrice",
+        "gifts",
+        "care",
+        "visit"
+      ],
+      "additionalProperties": false
+    },
+    "text": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "type": "object",
+      "properties": {
+        "$schema": {
+          "type": "string"
+        },
+        "meta": {
+          "type": "object",
+          "properties": {
+            "title": {
+              "type": "string",
+              "minLength": 10,
+              "maxLength": 65
+            },
+            "description": {
+              "type": "string",
+              "minLength": 50,
+              "maxLength": 160
+            }
+          },
+          "required": [
+            "title",
+            "description"
+          ],
+          "additionalProperties": false
+        },
+        "skipLink": {
+          "type": "string",
+          "minLength": 1
+        },
+        "demoBar": {
+          "type": "object",
+          "properties": {
+            "label": {
+              "type": "string",
+              "minLength": 1
+            },
+            "text": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "required": [
+            "label",
+            "text"
+          ],
+          "additionalProperties": false
+        },
+        "nav": {
+          "type": "object",
+          "properties": {
+            "home": {
+              "type": "string",
+              "minLength": 1
+            },
+            "links": {
+              "type": "object",
+              "propertyNames": {
+                "type": "string",
+                "enum": [
+                  "shop",
+                  "gifts",
+                  "care",
+                  "visit"
+                ]
+              },
+              "additionalProperties": {
+                "type": "string",
+                "minLength": 1
+              },
+              "required": [
+                "shop",
+                "gifts",
+                "care",
+                "visit"
+              ]
+            },
+            "cart": {
+              "type": "string",
+              "minLength": 1
+            },
+            "language": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "required": [
+            "home",
+            "links",
+            "cart",
+            "language"
+          ],
+          "additionalProperties": false
+        },
+        "hero": {
+          "type": "object",
+          "properties": {
+            "tag": {
+              "type": "string",
+              "minLength": 1
+            },
+            "titleStart": {
+              "type": "string",
+              "minLength": 1
+            },
+            "titleHighlight": {
+              "type": "string",
+              "minLength": 1
+            },
+            "titleEnd": {
+              "type": "string",
+              "minLength": 1
+            },
+            "lead": {
+              "type": "string",
+              "minLength": 1
+            },
+            "seeShop": {
+              "type": "string",
+              "minLength": 1
+            },
+            "facts": {
+              "type": "object",
+              "properties": {
+                "hours": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "gift": {
+                  "type": "string",
+                  "minLength": 1
+                }
+              },
+              "required": [
+                "hours",
+                "gift"
+              ],
+              "additionalProperties": false
+            },
+            "captions": {
+              "type": "array",
+              "prefixItems": [
+                {
+                  "type": "string",
+                  "minLength": 1
+                },
+                {
+                  "type": "string",
+                  "minLength": 1
+                },
+                {
+                  "type": "string",
+                  "minLength": 1
+                }
+              ],
+              "items": false,
+              "minItems": 3,
+              "maxItems": 3
+            },
+            "stickerFrom": {
+              "type": "string",
+              "minLength": 1
+            },
+            "stickerNote": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "required": [
+            "tag",
+            "titleStart",
+            "titleHighlight",
+            "titleEnd",
+            "lead",
+            "seeShop",
+            "facts",
+            "captions",
+            "stickerFrom",
+            "stickerNote"
+          ],
+          "additionalProperties": false
+        },
+        "marquee": {
+          "minItems": 2,
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "shop": {
+          "type": "object",
+          "properties": {
+            "eyebrow": {
+              "type": "string",
+              "minLength": 1
+            },
+            "title": {
+              "type": "string",
+              "minLength": 1
+            },
+            "lead": {
+              "type": "string",
+              "minLength": 1
+            },
+            "filtersLabel": {
+              "type": "string",
+              "minLength": 1
+            },
+            "filters": {
+              "type": "object",
+              "properties": {
+                "all": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "succ": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "desk": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "gift": {
+                  "type": "string",
+                  "minLength": 1
+                }
+              },
+              "required": [
+                "all",
+                "succ",
+                "desk",
+                "gift"
+              ],
+              "additionalProperties": false
+            },
+            "from": {
+              "type": "string",
+              "minLength": 1
+            },
+            "chooseVariant": {
+              "type": "string",
+              "minLength": 1
+            },
+            "add": {
+              "type": "string",
+              "minLength": 1
+            },
+            "badges": {
+              "type": "object",
+              "propertyNames": {
+                "type": "string",
+                "pattern": "^[a-z0-9-]+$|^[a-z][a-zA-Z0-9]*$"
+              },
+              "additionalProperties": {
+                "type": "string",
+                "minLength": 1
+              }
+            },
+            "items": {
+              "type": "object",
+              "propertyNames": {
+                "type": "string",
+                "pattern": "^[a-z0-9-]+$|^[a-z][a-zA-Z0-9]*$"
+              },
+              "additionalProperties": {
+                "type": "object",
+                "properties": {
+                  "name": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "sub": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "variants": {
+                    "type": "object",
+                    "propertyNames": {
+                      "type": "string",
+                      "pattern": "^[a-z0-9-]+$|^[a-z][a-zA-Z0-9]*$"
+                    },
+                    "additionalProperties": {
+                      "type": "string",
+                      "minLength": 1
+                    }
+                  }
+                },
+                "required": [
+                  "name",
+                  "sub",
+                  "variants"
+                ],
+                "additionalProperties": false
+              }
+            },
+            "noteTitle": {
+              "type": "string",
+              "minLength": 1
+            },
+            "noteBody": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "required": [
+            "eyebrow",
+            "title",
+            "lead",
+            "filtersLabel",
+            "filters",
+            "from",
+            "chooseVariant",
+            "add",
+            "badges",
+            "items",
+            "noteTitle",
+            "noteBody"
+          ],
+          "additionalProperties": false
+        },
+        "gifts": {
+          "type": "object",
+          "properties": {
+            "eyebrow": {
+              "type": "string",
+              "minLength": 1
+            },
+            "title": {
+              "type": "string",
+              "minLength": 1
+            },
+            "lead": {
+              "type": "string",
+              "minLength": 1
+            },
+            "occasions": {
+              "type": "object",
+              "propertyNames": {
+                "type": "string",
+                "pattern": "^[a-z0-9-]+$|^[a-z][a-zA-Z0-9]*$"
+              },
+              "additionalProperties": {
+                "type": "string",
+                "minLength": 1
+              }
+            },
+            "steps": {
+              "minItems": 1,
+              "type": "array",
+              "items": {
+                "type": "string",
+                "minLength": 1
+              }
+            },
+            "seasonLabel": {
+              "type": "string",
+              "minLength": 1
+            },
+            "seasonTitle": {
+              "type": "string",
+              "minLength": 1
+            },
+            "seasonBody": {
+              "type": "string",
+              "minLength": 1
+            },
+            "nowTitle": {
+              "type": "string",
+              "minLength": 1
+            },
+            "nowBody": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "required": [
+            "eyebrow",
+            "title",
+            "lead",
+            "occasions",
+            "steps",
+            "seasonLabel",
+            "seasonTitle",
+            "seasonBody",
+            "nowTitle",
+            "nowBody"
+          ],
+          "additionalProperties": false
+        },
+        "care": {
+          "type": "object",
+          "properties": {
+            "eyebrow": {
+              "type": "string",
+              "minLength": 1
+            },
+            "title": {
+              "type": "string",
+              "minLength": 1
+            },
+            "lead": {
+              "type": "string",
+              "minLength": 1
+            },
+            "items": {
+              "type": "object",
+              "propertyNames": {
+                "type": "string",
+                "pattern": "^[a-z0-9-]+$|^[a-z][a-zA-Z0-9]*$"
+              },
+              "additionalProperties": {
+                "type": "object",
+                "properties": {
+                  "title": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "tips": {
+                    "minItems": 1,
+                    "type": "array",
+                    "items": {
+                      "type": "string",
+                      "minLength": 1
+                    }
+                  },
+                  "note": {
+                    "type": "string",
+                    "minLength": 1
+                  }
+                },
+                "required": [
+                  "title",
+                  "tips",
+                  "note"
+                ],
+                "additionalProperties": false
+              }
+            }
+          },
+          "required": [
+            "eyebrow",
+            "title",
+            "lead",
+            "items"
+          ],
+          "additionalProperties": false
+        },
+        "visit": {
+          "type": "object",
+          "properties": {
+            "eyebrow": {
+              "type": "string",
+              "minLength": 1
+            },
+            "title": {
+              "type": "string",
+              "minLength": 1
+            },
+            "addressLabel": {
+              "type": "string",
+              "minLength": 1
+            },
+            "hoursLabel": {
+              "type": "string",
+              "minLength": 1
+            },
+            "hoursValue": {
+              "type": "string",
+              "minLength": 1
+            },
+            "phoneLabel": {
+              "type": "string",
+              "minLength": 1
+            },
+            "directions": {
+              "type": "string",
+              "minLength": 1
+            },
+            "messenger": {
+              "type": "string",
+              "minLength": 1
+            },
+            "zalo": {
+              "type": "string",
+              "minLength": 1
+            },
+            "photoNote": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "required": [
+            "eyebrow",
+            "title",
+            "addressLabel",
+            "hoursLabel",
+            "hoursValue",
+            "phoneLabel",
+            "directions",
+            "messenger",
+            "zalo",
+            "photoNote"
+          ],
+          "additionalProperties": false
+        },
+        "cart": {
+          "type": "object",
+          "properties": {
+            "title": {
+              "type": "string",
+              "minLength": 1
+            },
+            "close": {
+              "type": "string",
+              "minLength": 1
+            },
+            "empty": {
+              "type": "string",
+              "minLength": 1
+            },
+            "emptyHint": {
+              "type": "string",
+              "minLength": 1
+            },
+            "less": {
+              "type": "string",
+              "minLength": 1
+            },
+            "more": {
+              "type": "string",
+              "minLength": 1
+            },
+            "giftBag": {
+              "type": "string",
+              "minLength": 1
+            },
+            "namePlaceholder": {
+              "type": "string",
+              "minLength": 1
+            },
+            "messagePlaceholder": {
+              "type": "string",
+              "minLength": 1
+            },
+            "subtotal": {
+              "type": "string",
+              "minLength": 1
+            },
+            "copy": {
+              "type": "string",
+              "minLength": 1
+            },
+            "openMessenger": {
+              "type": "string",
+              "minLength": 1
+            },
+            "openZalo": {
+              "type": "string",
+              "minLength": 1
+            },
+            "fine": {
+              "type": "string",
+              "minLength": 1
+            },
+            "toastAdded": {
+              "type": "string",
+              "minLength": 1
+            },
+            "toastCopied": {
+              "type": "string",
+              "minLength": 1
+            },
+            "toastCopyFailed": {
+              "type": "string",
+              "minLength": 1
+            },
+            "toastEmpty": {
+              "type": "string",
+              "minLength": 1
+            },
+            "order": {
+              "type": "object",
+              "properties": {
+                "greeting": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "giftBag": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "subtotal": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "name": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "message": {
+                  "type": "string",
+                  "minLength": 1
+                }
+              },
+              "required": [
+                "greeting",
+                "giftBag",
+                "subtotal",
+                "name",
+                "message"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "required": [
+            "title",
+            "close",
+            "empty",
+            "emptyHint",
+            "less",
+            "more",
+            "giftBag",
+            "namePlaceholder",
+            "messagePlaceholder",
+            "subtotal",
+            "copy",
+            "openMessenger",
+            "openZalo",
+            "fine",
+            "toastAdded",
+            "toastCopied",
+            "toastCopyFailed",
+            "toastEmpty",
+            "order"
+          ],
+          "additionalProperties": false
+        },
+        "footer": {
+          "type": "object",
+          "properties": {
+            "demoBy": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "required": [
+            "demoBy"
+          ],
+          "additionalProperties": false
+        },
+        "mobileBar": {
+          "type": "object",
+          "properties": {
+            "call": {
+              "type": "string",
+              "minLength": 1
+            },
+            "message": {
+              "type": "string",
+              "minLength": 1
+            },
+            "cart": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "required": [
+            "call",
+            "message",
+            "cart"
+          ],
+          "additionalProperties": false
+        },
+        "notFound": {
+          "type": "object",
+          "properties": {
+            "meta": {
+              "type": "object",
+              "properties": {
+                "title": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "description": {
+                  "type": "string",
+                  "minLength": 1
+                }
+              },
+              "required": [
+                "title",
+                "description"
+              ],
+              "additionalProperties": false
+            },
+            "title": {
+              "type": "string",
+              "minLength": 1
+            },
+            "body": {
+              "type": "string",
+              "minLength": 1
+            },
+            "back": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "required": [
+            "meta",
+            "title",
+            "body",
+            "back"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "meta",
+        "skipLink",
+        "demoBar",
+        "nav",
+        "hero",
+        "marquee",
+        "shop",
+        "gifts",
+        "care",
+        "visit",
+        "cart",
+        "footer",
+        "mobileBar",
+        "notFound"
+      ],
+      "additionalProperties": false
+    }
+  }
+}

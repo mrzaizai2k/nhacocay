@@ -1,0 +1,14 @@
+.bar {
+  background: #0e0e10;
+  color: #d9d9dc;
+  font-size: 0.8rem;
+  text-align: center;
+  padding: 7px 12px;
+}
+.link {
+  background: #c6f432;
+  color: #0e0e10;
+  border-radius: 5px;
+  padding: 0 5px;
+  font-weight: 700;
+}

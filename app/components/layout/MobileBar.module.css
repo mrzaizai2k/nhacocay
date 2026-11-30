@@ -1,0 +1,36 @@
+.bar {
+  display: none;
+}
+
+@media (max-width: 640px) {
+  .bar {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1.2fr;
+    gap: 8px;
+    position: fixed;
+    left: 10px;
+    right: 10px;
+    bottom: 10px;
+    z-index: 50;
+    background: var(--paper);
+    border: 1px solid var(--line);
+    border-radius: 20px;
+    padding: 8px;
+    box-shadow: 0 10px 30px -10px rgba(0, 0, 0, 0.3);
+  }
+  .bar a,
+  .bar button {
+    border: 0;
+    border-radius: 14px;
+    padding: 11px 6px;
+    text-align: center;
+    font: 700 0.85rem var(--font);
+    background: var(--cream);
+    color: var(--ink);
+    cursor: pointer;
+  }
+  .bar button {
+    background: var(--green);
+    color: #fff;
+  }
+}

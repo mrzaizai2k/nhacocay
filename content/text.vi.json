@@ -1,0 +1,170 @@
+{
+  "$schema": "./schema.json#/$defs/text",
+  "meta": {
+    "title": "Nhà Có Cây · Tiệm cây nhỏ ở Quy Nhơn",
+    "description": "Nhà Có Cây – tiệm cây nhỏ ở Quy Nhơn: sen đá, xương rồng, cây để bàn và chậu cây gói quà xinh. 09 Lữ Gia, mở cửa 8:00–18:30 mỗi ngày."
+  },
+  "skipLink": "Bỏ qua, tới nội dung chính",
+  "demoBar": {
+    "label": "Bản demo website",
+    "text": "thiết kế bởi {zailabs} · ảnh và giá lấy từ fanpage Nhà Có Cây"
+  },
+  "nav": {
+    "home": "Nhà Có Cây, về đầu trang",
+    "links": { "shop": "Cửa hàng", "gifts": "Quà tặng", "care": "Chăm cây", "visit": "Ghé tiệm" },
+    "cart": "Giỏ cây",
+    "language": "Ngôn ngữ"
+  },
+  "hero": {
+    "tag": "🌱 A little plant shop in Quy Nhơn",
+    "titleStart": "Một chậu cây nhỏ,",
+    "titleHighlight": "một góc xinh",
+    "titleEnd": "mỗi ngày",
+    "lead": "Sen đá, xương rồng và cây để bàn trồng sẵn trong những chiếc chậu gà, chậu cún dễ thương. Mua về để bàn làm việc, hay gói nơ thật xinh làm quà tặng người thương.",
+    "seeShop": "Xem cây đang có →",
+    "facts": { "hours": "{opens} – {closes} · cả tuần", "gift": "Gói nơ sẵn để tặng" },
+    "captions": ["have a nice day ☀️", "sen đá mix chậu cún", "lá tim may mắn 💚"],
+    "stickerFrom": "từ",
+    "stickerNote": "cây mini"
+  },
+  "marquee": ["sen đá", "xương rồng", "cây để bàn", "lá tim may mắn", "quà 20/11", "gói nơ xinh"],
+  "shop": {
+    "eyebrow": "cửa hàng nhỏ",
+    "title": "Cây đang có ở tiệm",
+    "lead": "Chọn cây, bỏ vào giỏ rồi gửi cho tiệm qua Messenger hoặc Zalo. Tiệm xác nhận còn cây và hẹn giờ lấy hoặc giao.",
+    "filtersLabel": "Lọc theo loại cây",
+    "filters": { "all": "Tất cả", "succ": "Sen đá & xương rồng", "desk": "Cây để bàn", "gift": "Hợp làm quà" },
+    "from": "từ {price}",
+    "chooseVariant": "Chọn loại cho {name}",
+    "add": "Thêm {name} vào giỏ",
+    "badges": { "chau-ga": "Chậu gà", "qua-xinh": "Quà xinh", "set-mix": "Set mix", "gia-mem": "Giá mềm" },
+    "items": {
+      "phomai": { "name": "Xương rồng Phô Mai", "sub": "Kèm chậu gà vàng", "variants": { "chau-ga": "Chậu gà" } },
+      "tim-ga": { "name": "Lá tim may mắn", "sub": "Sweetheart hoya · chậu gà", "variants": { "chau-ga": "Chậu gà" } },
+      "tim-hong": { "name": "Lá tim may mắn", "sub": "Chậu hồng · thỏ nhỏ trang trí", "variants": { "chau-hong": "Chậu hồng" } },
+      "mix-cun": { "name": "Sen đá mix chậu cún", "sub": "Cây + chậu + phụ kiện", "variants": { "set-mix": "Set mix" } },
+      "mix-hong": { "name": "Sen đá mix chậu dài", "sub": "Sen đá + xương rồng phối sẵn", "variants": { "set-mix": "Set mix" } },
+      "mini": { "name": "Sen đá mini", "sub": "Chậu heo hồng hoặc chậu cáo", "variants": { "chau-cao": "Chậu cáo", "chau-heo": "Chậu heo" } },
+      "thanhson": { "name": "Xương rồng Thanh Sơn", "sub": "Cây nhỏ, dễ sống", "variants": { "mot-cay": "1 cây" } },
+      "dualhau": { "name": "Lá sọc dưa hấu", "sub": "Watermelon peperomia · chậu gà", "variants": { "cay-chau-ga": "Cây + chậu gà" } },
+      "devuong": { "name": "Đế vương Kim Cương", "sub": "Lá sọc trắng, sang bàn làm việc", "variants": { "cay-chau": "Cây + chậu" } },
+      "quanam": { "name": "Môn Quan Âm", "sub": "Alocasia Polly · chậu vàng", "variants": { "cay-chau": "Cây + chậu" } },
+      "trauba": {
+        "name": "Trầu bà",
+        "sub": "Ba loại, dễ chăm, lọc không khí",
+        "variants": { "sua": "Trầu bà sữa", "lo": "Trầu bà lỗ", "xanh": "Trầu bà xanh" }
+      },
+      "vanphong": {
+        "name": "Cây văn phòng",
+        "sub": "Đế vương · Hạnh phúc · Ngọc ngân",
+        "variants": { "de-vuong": "Đế vương kim cương", "hanh-phuc": "Cây hạnh phúc", "ngoc-ngan": "Ngọc ngân" }
+      }
+    },
+    "noteTitle": "Mỗi chậu một nét riêng",
+    "noteBody": "Các set mix sen đá – xương rồng được phối theo tinh thần của chậu mẫu. Cây và chi tiết trang trí chọn theo cây đang có ở tiệm, nên chậu bạn nhận sẽ là một phiên bản mới, vẫn giữ đúng màu sắc và kiểu dáng của mẫu."
+  },
+  "gifts": {
+    "eyebrow": "quà nhỏ, ý to",
+    "title": "Tặng một chậu cây thay lời cảm ơn",
+    "lead": "Một chậu cây nhỏ để trên bàn làm việc, người nhận nhìn thấy mỗi ngày. Tiệm gói chỉn chu, buộc nơ sẵn, chỉ cần mang đi tặng.",
+    "occasions": {
+      "teachers": "20/11 Nhà giáo",
+      "women": "20/10 · 8/3",
+      "graduation": "Tốt nghiệp",
+      "birthday": "Sinh nhật",
+      "team": "Quà cho cả team",
+      "opening": "Khai trương"
+    },
+    "steps": [
+      "**Chọn cây** trong cửa hàng, hoặc nhắn ngân sách để tiệm gợi ý.",
+      "**Chọn cách gói**: buộc nơ, hoặc thêm túi quà nhỏ xinh (+{price}).",
+      "**Đặt sớm vài ngày** trước dịp lễ để có nhiều mẫu đẹp. Đặt nhiều chậu cho team, tiệm chuẩn bị đồng bộ."
+    ],
+    "seasonLabel": "bộ sưu tập theo mùa",
+    "seasonTitle": "Combo yêu nước · 2/9",
+    "seasonBody": "Mỗi dịp lễ, tiệm làm một bộ chậu riêng. Mùa Quốc khánh có chậu \"Tự hào Việt Nam\", cắm cờ nhỏ, giá từ 65k.",
+    "nowTitle": "Đang nhận đặt: Bách Niên Thảo cho 20/11",
+    "nowBody": "Những chậu hoa nhỏ nhiều màu, hợp làm quà tặng thầy cô. Nhắn tiệm để giữ mẫu."
+  },
+  "care": {
+    "eyebrow": "sổ tay chăm cây",
+    "title": "Mang cây về rồi, chăm sao cho khỏe?",
+    "lead": "Vài điều cơ bản để cây sống vui ở nhà mới. Cần hỏi kỹ hơn về cây của mình, cứ nhắn tiệm.",
+    "items": {
+      "succ": {
+        "title": "Sen đá & xương rồng",
+        "tips": [
+          "Cần nắng: để gần cửa sổ hoặc ban công, càng nhiều nắng sáng càng tốt.",
+          "Tưới khi đất khô hẳn, khoảng 1 lần mỗi tuần. Mùa mưa tưới thưa hơn.",
+          "Sợ nhất là úng nước, đừng để nước đọng dưới đáy chậu."
+        ],
+        "note": "thà quên tưới còn hơn tưới nhiều"
+      },
+      "hoya": {
+        "title": "Lá tim may mắn",
+        "tips": [
+          "Ưa sáng nhẹ, để bàn làm việc gần cửa sổ là đẹp.",
+          "Lá dày, trữ nước tốt. Chỉ tưới khi đất đã khô.",
+          "Lớn rất chậm. Chậu một lá có thể giữ nguyên dáng rất lâu, đó là bình thường."
+        ],
+        "note": "kiên nhẫn một chút nhé"
+      },
+      "desk": {
+        "title": "Cây để bàn",
+        "tips": [
+          "Trầu bà, đế vương, lá sọc dưa hấu chịu được ánh đèn văn phòng.",
+          "Tưới khi mặt đất se khô, thường 2–3 lần mỗi tuần.",
+          "Lau lá cho sạch bụi, thỉnh thoảng mang ra chỗ sáng cho cây \"tắm nắng\"."
+        ],
+        "note": "lá xanh bóng là cây đang vui"
+      }
+    }
+  },
+  "visit": {
+    "eyebrow": "ghé tiệm chơi",
+    "title": "Nhà Có Cây ở Quy Nhơn",
+    "addressLabel": "Địa chỉ",
+    "hoursLabel": "Giờ mở cửa",
+    "hoursValue": "Thứ 2 – Chủ nhật · {opens} – {closes}",
+    "phoneLabel": "Điện thoại",
+    "directions": "📍 Chỉ đường",
+    "messenger": "💬 Nhắn Messenger",
+    "zalo": "Zalo",
+    "photoNote": "ghé là có cây xinh mang về 🌱"
+  },
+  "cart": {
+    "title": "Giỏ cây của bạn",
+    "close": "Đóng",
+    "empty": "Giỏ còn trống",
+    "emptyHint": "Chọn vài chậu cây xinh ở cửa hàng nhé.",
+    "less": "Bớt một {name}",
+    "more": "Thêm một {name}",
+    "giftBag": "Thêm túi quà nhỏ xinh (+{price} / chậu)",
+    "namePlaceholder": "Tên của bạn",
+    "messagePlaceholder": "Lời nhắn: ngày lấy cây, giao tận nơi, ghi thiệp…",
+    "subtotal": "Tạm tính",
+    "copy": "📋 Sao chép đơn để gửi tiệm",
+    "openMessenger": "Mở Messenger",
+    "openZalo": "Mở Zalo",
+    "fine": "Sao chép đơn rồi dán vào tin nhắn. Tiệm xác nhận còn cây trước khi bạn chuyển khoản.",
+    "toastAdded": "Đã thêm {name} 🌱",
+    "toastCopied": "Đã sao chép đơn, dán vào Messenger hoặc Zalo nhé",
+    "toastCopyFailed": "Không sao chép tự động được, đơn đã hiện trong ô lời nhắn",
+    "toastEmpty": "Giỏ còn trống",
+    "order": {
+      "greeting": "Chào Nhà Có Cây, mình muốn đặt:",
+      "giftBag": "Túi quà",
+      "subtotal": "Tạm tính",
+      "name": "Tên",
+      "message": "Lời nhắn"
+    }
+  },
+  "footer": { "demoBy": "Web demo bởi {zailabs}" },
+  "mobileBar": { "call": "📞 Gọi", "message": "💬 Nhắn", "cart": "🪴 Giỏ ({count})" },
+  "notFound": {
+    "meta": { "title": "Không tìm thấy trang · Nhà Có Cây", "description": "Trang này không có ở Nhà Có Cây." },
+    "title": "Chậu cây này không có ở tiệm",
+    "body": "Đường dẫn có thể đã đổi. Quay lại trang chủ để xem cây đang có nhé.",
+    "back": "← Về trang chủ"
+  }
+}

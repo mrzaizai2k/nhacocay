@@ -1,0 +1,130 @@
+.nav {
+  position: sticky;
+  top: 0;
+  z-index: 40;
+  background: rgba(251, 246, 234, 0.88);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid transparent;
+  transition: border-color 0.2s;
+}
+.scrolled {
+  border-color: var(--line);
+}
+
+.inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  height: var(--header-h);
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+}
+.logo img {
+  width: 46px;
+  height: 46px;
+  border-radius: 14px;
+  object-fit: cover;
+  flex: none;
+}
+.logo span {
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 1.55rem;
+  color: var(--green);
+  text-transform: lowercase;
+  white-space: nowrap;
+}
+
+.menu {
+  display: flex;
+  gap: 28px;
+}
+.menu a {
+  font-weight: 600;
+  font-size: 0.95rem;
+  opacity: 0.8;
+}
+.menu a:hover {
+  opacity: 1;
+  color: var(--green);
+}
+
+.actions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.lang {
+  display: flex;
+  border: 1.5px solid var(--line);
+  border-radius: 999px;
+  overflow: hidden;
+  font-size: 0.78rem;
+  font-weight: 700;
+  background: var(--paper);
+}
+.lang a {
+  padding: 6px 10px;
+  color: var(--muted);
+}
+.lang a.langOn {
+  background: var(--green-l);
+  color: var(--green-d);
+}
+
+.cartBtn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: var(--green);
+  color: #fff;
+  border: 0;
+  border-radius: 999px;
+  padding: 10px 18px;
+  font: 600 0.95rem var(--font);
+  cursor: pointer;
+}
+.count {
+  background: var(--butter);
+  color: var(--ink);
+  border-radius: 999px;
+  min-width: 22px;
+  height: 22px;
+  padding: 0 6px;
+  display: grid;
+  place-items: center;
+  font-size: 0.8rem;
+}
+
+@media (max-width: 980px) {
+  .menu {
+    display: none;
+  }
+}
+@media (max-width: 640px) {
+  .cartLabel {
+    display: none;
+  }
+  .cartBtn {
+    padding: 9px 14px;
+  }
+  .logo span {
+    font-size: 1.3rem;
+  }
+  .logo img {
+    width: 40px;
+    height: 40px;
+  }
+}
+@media (max-width: 360px) {
+  .logo span {
+    display: none;
+  }
+}

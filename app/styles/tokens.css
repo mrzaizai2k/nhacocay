@@ -1,0 +1,31 @@
+/* Design tokens from the original Nhà Có Cây design (docs/original/index.html). */
+:root {
+  --green: #1e7f45;
+  --green-d: #145c31;
+  --green-l: #ddefd9;
+  --cream: #fbf6ea;
+  --paper: #fffdf7;
+  --butter: #ffd66e;
+  --butter-d: #e4b744;
+  --pink: #f7c9cf;
+  --lav: #e8e2f6;
+  --mint: #cfe9dc;
+  --ink: #22301f;
+  --muted: #5e6b58;
+  --line: #e9e0cc;
+  --flag: #c8302b;
+
+  --messenger: #1d4ed8;
+  --messenger-l: #e7f0ff;
+  --zalo: #0068ff;
+  --zalo-l: #e3f2ff;
+
+  --r: 22px;
+  --shadow: 0 18px 34px -20px rgba(34, 48, 31, 0.5);
+  --wrap: min(1160px, calc(100vw - 40px));
+  --header-h: 70px;
+
+  --font: "Be Vietnam Pro", system-ui, sans-serif;
+  --font-display: "Baloo 2", system-ui, sans-serif;
+  --font-hand: "Patrick Hand", cursive;
+}

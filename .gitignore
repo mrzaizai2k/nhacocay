@@ -1,0 +1,25 @@
+# OS / editor
+.DS_Store
+Thumbs.db
+*.swp
+.vscode/
+.idea/
+
+# Build and tooling output
+node_modules/
+dist/
+build/
+*.log
+
+# Secrets (never commit)
+.env
+.env.*
+!.env.example
+
+# Raw client material (originals, contracts, IDs): keep outside git
+_raw/
+*.psd
+*.ai
+
+# React Router
+.react-router/

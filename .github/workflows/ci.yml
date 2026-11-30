@@ -1,0 +1,62 @@
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  web:
+    name: Content check, typecheck, prerender, check HTML
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - run: npm ci
+      - run: npm run typecheck
+      # The build validates content/*.json (schema + cross-file ids + image files) while prerendering.
+      - run: npm run build
+      - run: npm run check:build
+      - name: content/schema.json is up to date
+        run: npm run schema && git diff --exit-code content/schema.json
+      - name: Audit production dependencies
+        run: npm audit --audit-level=high --omit=dev
+
+  image:
+    name: Docker image — build and smoke test
+    runs-on: ubuntu-latest
+    needs: web
+    env:
+      BASE: http://127.0.0.1:8099
+    steps:
+      - uses: actions/checkout@v5
+      - name: Build
+        run: docker build -t nha-co-cay:ci .
+      - name: Run (read-only, like production)
+        run: docker run -d --name site -p 127.0.0.1:8099:8080 --read-only --tmpfs /tmp --cap-drop ALL nha-co-cay:ci
+      - name: Smoke test
+        run: |
+          for i in $(seq 1 30); do curl -fsS "$BASE/healthz" >/dev/null && break; sleep 1; done
+          code() { curl -s -o /dev/null -w '%{http_code}' "$BASE$1"; }
+          test "$(code /)" = 200
+          test "$(code /en)" = 200
+          test "$(code /en/)" = 301          # trailing slash stripped
+          test "$(code /khong-co)" = 404     # real 404 status
+          test "$(code /.git/config)" = 404  # no dotfiles
+          curl -fsS "$BASE/" | grep -q '<h1'
+          curl -fsS "$BASE/en" | grep -q '<html lang="en"'
+          curl -sI "$BASE/" | grep -qi '^x-robots-tag: noindex'
+          curl -sI "$BASE/" | grep -qi '^x-content-type-options: nosniff'
+      - name: Logs on failure
+        if: failure()
+        run: docker logs site

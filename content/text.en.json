@@ -1,0 +1,170 @@
+{
+  "$schema": "./schema.json#/$defs/text",
+  "meta": {
+    "title": "Nhà Có Cây · A little plant shop in Quy Nhơn",
+    "description": "Nhà Có Cây is a little plant shop in Quy Nhơn: succulents, cacti, desk plants and gift-wrapped pots. 09 Lữ Gia, open 8:00–18:30 every day."
+  },
+  "skipLink": "Skip to main content",
+  "demoBar": {
+    "label": "Website demo",
+    "text": "designed by {zailabs} · photos and prices from the Nhà Có Cây fanpage"
+  },
+  "nav": {
+    "home": "Nhà Có Cây, back to top",
+    "links": { "shop": "Shop", "gifts": "Gifts", "care": "Plant care", "visit": "Visit" },
+    "cart": "Basket",
+    "language": "Language"
+  },
+  "hero": {
+    "tag": "🌱 A little plant shop in Quy Nhơn",
+    "titleStart": "A little plant,",
+    "titleHighlight": "a happy corner",
+    "titleEnd": "every day",
+    "lead": "Succulents, cacti and desk plants, potted in cute chick and puppy pots. Take one home for your desk, or have it wrapped with a bow as a gift for someone you love.",
+    "seeShop": "See what's in stock →",
+    "facts": { "hours": "{opens} – {closes} · every day", "gift": "Gift wrapping ready" },
+    "captions": ["have a nice day ☀️", "succulents in a puppy pot", "lucky heart leaf 💚"],
+    "stickerFrom": "from",
+    "stickerNote": "mini plants"
+  },
+  "marquee": ["succulents", "cacti", "desk plants", "lucky heart leaf", "Teachers' Day gifts", "pretty bows"],
+  "shop": {
+    "eyebrow": "our little shop",
+    "title": "Plants in the shop now",
+    "lead": "Pick your plants, add them to the basket, then send the order to the shop on Messenger or Zalo. The shop confirms they're in stock and arranges pick-up or delivery.",
+    "filtersLabel": "Filter by plant type",
+    "filters": { "all": "All", "succ": "Succulents & cacti", "desk": "Desk plants", "gift": "Great as gifts" },
+    "from": "from {price}",
+    "chooseVariant": "Choose an option for {name}",
+    "add": "Add {name} to the basket",
+    "badges": { "chau-ga": "Chick pot", "qua-xinh": "Cute gift", "set-mix": "Mixed set", "gia-mem": "Best price" },
+    "items": {
+      "phomai": { "name": "Cheese cactus", "sub": "Comes in a yellow chick pot", "variants": { "chau-ga": "Chick pot" } },
+      "tim-ga": { "name": "Lucky heart leaf", "sub": "Sweetheart hoya · chick pot", "variants": { "chau-ga": "Chick pot" } },
+      "tim-hong": { "name": "Lucky heart leaf", "sub": "Pink pot · little bunny figure", "variants": { "chau-hong": "Pink pot" } },
+      "mix-cun": { "name": "Succulent mix, puppy pot", "sub": "Plants + pot + decorations", "variants": { "set-mix": "Mixed set" } },
+      "mix-hong": { "name": "Succulent mix, long planter", "sub": "Succulents + cacti, ready arranged", "variants": { "set-mix": "Mixed set" } },
+      "mini": { "name": "Mini succulent", "sub": "Pink piggy pot or fox pot", "variants": { "chau-cao": "Fox pot", "chau-heo": "Piggy pot" } },
+      "thanhson": { "name": "Thanh Sơn cactus", "sub": "Small and easy to keep alive", "variants": { "mot-cay": "1 plant" } },
+      "dualhau": { "name": "Watermelon peperomia", "sub": "Striped leaves · chick pot", "variants": { "cay-chau-ga": "Plant + chick pot" } },
+      "devuong": { "name": "Philodendron Birkin", "sub": "White-striped leaves, smart on a desk", "variants": { "cay-chau": "Plant + pot" } },
+      "quanam": { "name": "Alocasia Polly", "sub": "African mask plant · gold pot", "variants": { "cay-chau": "Plant + pot" } },
+      "trauba": {
+        "name": "Pothos",
+        "sub": "Three kinds, easy care, cleans the air",
+        "variants": { "sua": "Marble pothos", "lo": "Swiss cheese vine", "xanh": "Green pothos" }
+      },
+      "vanphong": {
+        "name": "Office plants",
+        "sub": "Birkin · China doll · Aglaonema",
+        "variants": { "de-vuong": "Philodendron Birkin", "hanh-phuc": "China doll tree", "ngoc-ngan": "Aglaonema" }
+      }
+    },
+    "noteTitle": "Every pot is one of a kind",
+    "noteBody": "The succulent and cactus sets are arranged in the spirit of the sample pot. Plants and decorations depend on what's in the shop that day, so yours will be a fresh version with the same colours and style as the sample."
+  },
+  "gifts": {
+    "eyebrow": "small gift, big thanks",
+    "title": "Say thank you with a little plant",
+    "lead": "A little plant on someone's desk is a gift they see every day. The shop wraps it neatly with a bow, ready to hand over.",
+    "occasions": {
+      "teachers": "Teachers' Day (20/11)",
+      "women": "Women's Day (20/10 · 8/3)",
+      "graduation": "Graduation",
+      "birthday": "Birthday",
+      "team": "Gifts for the team",
+      "opening": "Grand opening"
+    },
+    "steps": [
+      "**Pick a plant** from the shop, or message your budget and the shop will suggest one.",
+      "**Choose the wrapping**: a bow, or add a cute little gift bag (+{price}).",
+      "**Order a few days early** before a holiday for the best choice. Ordering for a whole team? The shop makes them all match."
+    ],
+    "seasonLabel": "seasonal collection",
+    "seasonTitle": "Patriotic combo · 2/9",
+    "seasonBody": "For every holiday the shop makes its own set of pots. For National Day there are \"Tự hào Việt Nam\" (Proud of Vietnam) pots with a little flag, from 65k.",
+    "nowTitle": "Taking orders: Portulaca pots for Teachers' Day",
+    "nowBody": "Small pots of colourful flowers, lovely as a gift for teachers. Message the shop to reserve yours."
+  },
+  "care": {
+    "eyebrow": "plant care notebook",
+    "title": "Got your plant home. Now what?",
+    "lead": "A few basics to keep your plant happy in its new home. For anything more specific, just message the shop.",
+    "items": {
+      "succ": {
+        "title": "Succulents & cacti",
+        "tips": [
+          "They need sun: keep them by a window or on a balcony. The more morning sun, the better.",
+          "Water when the soil is completely dry, about once a week. Less in the rainy season.",
+          "Too much water is the worst. Never leave water standing in the bottom of the pot."
+        ],
+        "note": "better to forget than to overwater"
+      },
+      "hoya": {
+        "title": "Lucky heart leaf",
+        "tips": [
+          "Likes soft light: a desk near a window is perfect.",
+          "Its thick leaves store water well. Only water when the soil is dry.",
+          "Grows very slowly. A single-leaf pot can stay the same for a long time, and that's normal."
+        ],
+        "note": "just be a little patient"
+      },
+      "desk": {
+        "title": "Desk plants",
+        "tips": [
+          "Pothos, Birkin and watermelon peperomia cope fine with office lights.",
+          "Water when the top of the soil feels dry, usually 2–3 times a week.",
+          "Wipe the dust off the leaves, and now and then let the plant \"sunbathe\" somewhere bright."
+        ],
+        "note": "glossy green leaves mean a happy plant"
+      }
+    }
+  },
+  "visit": {
+    "eyebrow": "come say hi",
+    "title": "Nhà Có Cây in Quy Nhơn",
+    "addressLabel": "Address",
+    "hoursLabel": "Opening hours",
+    "hoursValue": "Monday – Sunday · {opens} – {closes}",
+    "phoneLabel": "Phone",
+    "directions": "📍 Directions",
+    "messenger": "💬 Message on Messenger",
+    "zalo": "Zalo",
+    "photoNote": "never leave without a cute plant 🌱"
+  },
+  "cart": {
+    "title": "Your plant basket",
+    "close": "Close",
+    "empty": "Your basket is empty",
+    "emptyHint": "Pick a few cute plants from the shop.",
+    "less": "One less {name}",
+    "more": "One more {name}",
+    "giftBag": "Add a cute little gift bag (+{price} per pot)",
+    "namePlaceholder": "Your name",
+    "messagePlaceholder": "Message: pick-up date, delivery, card note…",
+    "subtotal": "Subtotal",
+    "copy": "📋 Copy the order to send to the shop",
+    "openMessenger": "Open Messenger",
+    "openZalo": "Open Zalo",
+    "fine": "Copy the order and paste it into a message. The shop confirms the plants are in stock before you pay.",
+    "toastAdded": "Added {name} 🌱",
+    "toastCopied": "Order copied. Paste it into Messenger or Zalo",
+    "toastCopyFailed": "Couldn't copy automatically. The order is now in the message box",
+    "toastEmpty": "Your basket is empty",
+    "order": {
+      "greeting": "Hi Nhà Có Cây, I'd like to order:",
+      "giftBag": "Gift bag",
+      "subtotal": "Subtotal",
+      "name": "Name",
+      "message": "Message"
+    }
+  },
+  "footer": { "demoBy": "Website demo by {zailabs}" },
+  "mobileBar": { "call": "📞 Call", "message": "💬 Message", "cart": "🪴 Basket ({count})" },
+  "notFound": {
+    "meta": { "title": "Page not found · Nhà Có Cây", "description": "This page isn't at Nhà Có Cây." },
+    "title": "We don't have that plant",
+    "body": "The link may have changed. Go back to the home page to see what's in the shop.",
+    "back": "← Back to the home page"
+  }
+}
