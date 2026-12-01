@@ -1,13 +1,13 @@
 # Nhà Có Cây: website
 
 Website for **Nhà Có Cây**, a little plant shop at 09 Lữ Gia, Quy Nhơn, built by ZaiLabs. Served at
-`https://nhacocay.zailabs.vn` behind the zailabs gateway. The repo holds the
+`https://nhacocay.zailabs.studio` behind the zailabs gateway. The repo holds the
 shop's address, phone and photos (all from the shop's public fanpage).
 
 **Status: pitch demo.** Not yet approved by the owner, so every page is `noindex` and shows the
 "Bản demo website" ribbon. Photos and prices come from the shop's fanpage.
 
-## Stack (same as zailabs.vn and sunny-homestay)
+## Stack (same as zailabs.studio and sunny-homestay)
 
 | Layer | Choice |
 |---|---|
@@ -66,15 +66,15 @@ npm run verify     # typecheck → build (validates content) → HTML checks; sa
 
 | Variable | Default | When the owner goes live |
 |---|---|---|
-| `VITE_SITE_URL` | `https://nhacocay.zailabs.vn` | their own domain, if any |
+| `VITE_SITE_URL` | `https://nhacocay.zailabs.studio` | their own domain, if any |
 | `VITE_NOINDEX` | `true` (meta robots + `X-Robots-Tag`) | `false` |
 | `VITE_DEMO` | `true` (demo ribbon, "Web demo bởi zailabs") | `false` |
-| `VITE_ZAILABS_URL` | `https://zailabs.vn` | |
+| `VITE_ZAILABS_URL` | `https://zailabs.studio` | |
 
 ## Deploy
 
 The zailabs stack must be running first (it owns the `zailabs-edge` network and the gateway). The
-gateway sends `nhacocay.zailabs.vn` to the container named `client-nhacocay`. zailabs'
+gateway sends `nhacocay.zailabs.studio` to the container named `client-nhacocay`. zailabs'
 `scripts/v1-up.sh` starts this repo too (it is listed in zailabs `clients.list`).
 
 ```bash

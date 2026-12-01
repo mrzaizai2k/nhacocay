@@ -3,7 +3,7 @@ import { useContent } from "~/content/context";
 import { Rich } from "~/components/ui/Rich";
 import styles from "./DemoBar.module.css";
 
-/** "Bản demo" ribbon with a link back to zailabs.vn. Hidden when built with VITE_DEMO=false. */
+/** "Bản demo" ribbon with a link back to zailabs.studio. Hidden when built with VITE_DEMO=false. */
 export function DemoBar() {
   const { text } = useContent();
   if (!DEMO) return null;

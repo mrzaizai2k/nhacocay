@@ -5,12 +5,12 @@ WORKDIR /app
 COPY package.json package-lock.json ./
 RUN npm ci --no-audit --no-fund
 COPY . .
-ARG VITE_SITE_URL=https://nhacocay.zailabs.vn
+ARG VITE_SITE_URL=https://nhacocay.zailabs.studio
 # Pitch demo: keep search engines out and show the "Bản demo" ribbon.
 # When the owner goes live on their own domain: VITE_NOINDEX=false VITE_DEMO=false.
 ARG VITE_NOINDEX=true
 ARG VITE_DEMO=true
-ARG VITE_ZAILABS_URL=https://zailabs.vn
+ARG VITE_ZAILABS_URL=https://zailabs.studio
 ENV VITE_SITE_URL=${VITE_SITE_URL} VITE_NOINDEX=${VITE_NOINDEX} VITE_DEMO=${VITE_DEMO} VITE_ZAILABS_URL=${VITE_ZAILABS_URL}
 # The SPA fallback is never used (every route is prerendered), so don't ship it.
 RUN npm run build && npm run check:build && rm -f build/client/__spa-fallback.html

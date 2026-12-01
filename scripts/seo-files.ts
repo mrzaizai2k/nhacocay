@@ -7,7 +7,7 @@ import { join } from "node:path";
 import { ACTIVE_LOCALES, DEFAULT_LOCALE, PAGE_KEYS, PAGES } from "../app/i18n/route-table";
 
 export function siteUrlFromEnv(): string {
-  return (process.env.VITE_SITE_URL ?? "https://nhacocay.zailabs.vn").replace(/\/+$/, "");
+  return (process.env.VITE_SITE_URL ?? "https://nhacocay.zailabs.studio").replace(/\/+$/, "");
 }
 
 const abs = (siteUrl: string, path: string) => (path === "/" ? `${siteUrl}/` : `${siteUrl}${path}`);
