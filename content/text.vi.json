@@ -12,7 +12,7 @@
   "nav": {
     "home": "Nhà Có Cây, về đầu trang",
     "links": { "shop": "Cửa hàng", "gifts": "Quà tặng", "care": "Chăm cây", "visit": "Ghé tiệm" },
-    "cart": "Giỏ cây",
+    "ask": "Nhắn tiệm",
     "language": "Ngôn ngữ"
   },
   "hero": {
@@ -31,12 +31,13 @@
   "shop": {
     "eyebrow": "cửa hàng nhỏ",
     "title": "Cây đang có ở tiệm",
-    "lead": "Chọn cây, bỏ vào giỏ rồi gửi cho tiệm qua Messenger hoặc Zalo. Tiệm xác nhận còn cây và hẹn giờ lấy hoặc giao.",
+    "lead": "Giá niêm yết tại tiệm. Ưng cây nào, nhắn tiệm qua Messenger hoặc Zalo để hỏi còn cây và hẹn giờ lấy hoặc giao.",
     "filtersLabel": "Lọc theo loại cây",
     "filters": { "all": "Tất cả", "succ": "Sen đá & xương rồng", "desk": "Cây để bàn", "gift": "Hợp làm quà" },
     "from": "từ {price}",
     "chooseVariant": "Chọn loại cho {name}",
-    "add": "Thêm {name} vào giỏ",
+    "ask": "Hỏi",
+    "askLabel": "Nhắn Messenger hỏi tiệm về {name}",
     "badges": { "chau-ga": "Chậu gà", "qua-xinh": "Quà xinh", "set-mix": "Set mix", "gia-mem": "Giá mềm" },
     "items": {
       "phomai": { "name": "Xương rồng Phô Mai", "sub": "Kèm chậu gà vàng", "variants": { "chau-ga": "Chậu gà" } },
@@ -132,35 +133,8 @@
     "zalo": "Zalo",
     "photoNote": "ghé là có cây xinh mang về 🌱"
   },
-  "cart": {
-    "title": "Giỏ cây của bạn",
-    "close": "Đóng",
-    "empty": "Giỏ còn trống",
-    "emptyHint": "Chọn vài chậu cây xinh ở cửa hàng nhé.",
-    "less": "Bớt một {name}",
-    "more": "Thêm một {name}",
-    "giftBag": "Thêm túi quà nhỏ xinh (+{price} / chậu)",
-    "namePlaceholder": "Tên của bạn",
-    "messagePlaceholder": "Lời nhắn: ngày lấy cây, giao tận nơi, ghi thiệp…",
-    "subtotal": "Tạm tính",
-    "copy": "📋 Sao chép đơn để gửi tiệm",
-    "openMessenger": "Mở Messenger",
-    "openZalo": "Mở Zalo",
-    "fine": "Sao chép đơn rồi dán vào tin nhắn. Tiệm xác nhận còn cây trước khi bạn chuyển khoản.",
-    "toastAdded": "Đã thêm {name} 🌱",
-    "toastCopied": "Đã sao chép đơn, dán vào Messenger hoặc Zalo nhé",
-    "toastCopyFailed": "Không sao chép tự động được, đơn đã hiện trong ô lời nhắn",
-    "toastEmpty": "Giỏ còn trống",
-    "order": {
-      "greeting": "Chào Nhà Có Cây, mình muốn đặt:",
-      "giftBag": "Túi quà",
-      "subtotal": "Tạm tính",
-      "name": "Tên",
-      "message": "Lời nhắn"
-    }
-  },
   "footer": { "demoBy": "Web demo bởi {zailabs}" },
-  "mobileBar": { "call": "📞 Gọi", "message": "💬 Nhắn", "cart": "🪴 Giỏ ({count})" },
+  "mobileBar": { "call": "📞 Gọi", "message": "💬 Nhắn", "zalo": "Zalo" },
   "notFound": {
     "meta": { "title": "Không tìm thấy trang · Nhà Có Cây", "description": "Trang này không có ở Nhà Có Cây." },
     "title": "Chậu cây này không có ở tiệm",

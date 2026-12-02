@@ -1,5 +1,4 @@
 import { useState } from "react";
-import { useCart } from "~/cart/cart";
 import { useContent, useLinks } from "~/content/context";
 import { CATEGORY_IDS, type CategoryId, type Product } from "~/content/schema";
 import { Img } from "~/components/ui/Img";
@@ -65,7 +64,7 @@ export function Shop() {
 
 function ProductCard({ product }: { product: Product }) {
   const { text, locale } = useContent();
-  const cart = useCart();
+  const links = useLinks();
   const t = text.shop;
   const item = t.items[product.id]!;
   const [variantIndex, setVariantIndex] = useState(0);
@@ -102,17 +101,17 @@ function ProductCard({ product }: { product: Product }) {
         )}
         <div className={styles.row}>
           <span className={styles.price}>{many && !picked ? fill(t.from, { price }) : price}</span>
-          <button
-            type="button"
-            className={styles.add}
-            aria-label={fill(t.add, { name: item.name })}
-            onClick={() => {
-              cart.add(product.id, variant.id);
-              cart.notify(fill(text.cart.toastAdded, { name: item.name }));
-            }}
+          {/* No basket on purpose: the site only lists prices (see README, "No basket (why)"). */}
+          <a
+            className={styles.ask}
+            href={links.messenger}
+            target="_blank"
+            rel="noopener"
+            aria-label={fill(t.askLabel, { name: item.name })}
           >
-            +
-          </button>
+            <span aria-hidden="true">💬</span>
+            <span className={styles.askText}>{t.ask}</span>
+          </a>
         </div>
       </div>
     </article>

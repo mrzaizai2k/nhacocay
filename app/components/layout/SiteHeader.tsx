@@ -1,5 +1,4 @@
 import { useEffect, useState } from "react";
-import { useCart } from "~/cart/cart";
 import { useContent, useLinks } from "~/content/context";
 import { Img } from "~/components/ui/Img";
 import { ACTIVE_LOCALES, type Locale, pathFor } from "~/i18n/route-table";
@@ -9,13 +8,13 @@ import styles from "./SiteHeader.module.css";
 const LABEL: Record<Locale, string> = { vi: "VI", en: "EN" };
 
 /**
- * Sticky header: logo, section links, VI/EN switch and the basket button.
- * Under 980px the section links hide (as in the original); the basket stays.
+ * Sticky header: logo, section links, VI/EN switch and a "message the shop" button.
+ * Under 980px the section links hide (as in the original); the button stays.
+ * There is deliberately no basket: see README, "No basket (why)".
  */
 export function SiteHeader() {
   const { site, sections, text, locale } = useContent();
   const links = useLinks();
-  const cart = useCart();
   const [scrolled, setScrolled] = useState(false);
 
   useEffect(() => {
@@ -43,11 +42,10 @@ export function SiteHeader() {
 
         <div className={styles.actions}>
           <LanguageSwitch current={locale} label={text.nav.language} />
-          <button type="button" className={styles.cartBtn} onClick={cart.open} aria-haspopup="dialog">
-            <span aria-hidden="true">🪴</span>
-            <span className={styles.cartLabel}>{text.nav.cart}</span>
-            <span className={styles.count}>{cart.count}</span>
-          </button>
+          <a className={styles.askBtn} href={links.messenger} target="_blank" rel="noopener">
+            <span aria-hidden="true">💬</span>
+            <span className={styles.askLabel}>{text.nav.ask}</span>
+          </a>
         </div>
       </div>
     </header>

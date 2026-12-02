@@ -524,7 +524,7 @@
                 "visit"
               ]
             },
-            "cart": {
+            "ask": {
               "type": "string",
               "minLength": 1
             },
@@ -536,7 +536,7 @@
           "required": [
             "home",
             "links",
-            "cart",
+            "ask",
             "language"
           ],
           "additionalProperties": false
@@ -692,7 +692,11 @@
               "type": "string",
               "minLength": 1
             },
-            "add": {
+            "ask": {
+              "type": "string",
+              "minLength": 1
+            },
+            "askLabel": {
               "type": "string",
               "minLength": 1
             },
@@ -761,7 +765,8 @@
             "filters",
             "from",
             "chooseVariant",
-            "add",
+            "ask",
+            "askLabel",
             "badges",
             "items",
             "noteTitle",
@@ -954,138 +959,6 @@
           ],
           "additionalProperties": false
         },
-        "cart": {
-          "type": "object",
-          "properties": {
-            "title": {
-              "type": "string",
-              "minLength": 1
-            },
-            "close": {
-              "type": "string",
-              "minLength": 1
-            },
-            "empty": {
-              "type": "string",
-              "minLength": 1
-            },
-            "emptyHint": {
-              "type": "string",
-              "minLength": 1
-            },
-            "less": {
-              "type": "string",
-              "minLength": 1
-            },
-            "more": {
-              "type": "string",
-              "minLength": 1
-            },
-            "giftBag": {
-              "type": "string",
-              "minLength": 1
-            },
-            "namePlaceholder": {
-              "type": "string",
-              "minLength": 1
-            },
-            "messagePlaceholder": {
-              "type": "string",
-              "minLength": 1
-            },
-            "subtotal": {
-              "type": "string",
-              "minLength": 1
-            },
-            "copy": {
-              "type": "string",
-              "minLength": 1
-            },
-            "openMessenger": {
-              "type": "string",
-              "minLength": 1
-            },
-            "openZalo": {
-              "type": "string",
-              "minLength": 1
-            },
-            "fine": {
-              "type": "string",
-              "minLength": 1
-            },
-            "toastAdded": {
-              "type": "string",
-              "minLength": 1
-            },
-            "toastCopied": {
-              "type": "string",
-              "minLength": 1
-            },
-            "toastCopyFailed": {
-              "type": "string",
-              "minLength": 1
-            },
-            "toastEmpty": {
-              "type": "string",
-              "minLength": 1
-            },
-            "order": {
-              "type": "object",
-              "properties": {
-                "greeting": {
-                  "type": "string",
-                  "minLength": 1
-                },
-                "giftBag": {
-                  "type": "string",
-                  "minLength": 1
-                },
-                "subtotal": {
-                  "type": "string",
-                  "minLength": 1
-                },
-                "name": {
-                  "type": "string",
-                  "minLength": 1
-                },
-                "message": {
-                  "type": "string",
-                  "minLength": 1
-                }
-              },
-              "required": [
-                "greeting",
-                "giftBag",
-                "subtotal",
-                "name",
-                "message"
-              ],
-              "additionalProperties": false
-            }
-          },
-          "required": [
-            "title",
-            "close",
-            "empty",
-            "emptyHint",
-            "less",
-            "more",
-            "giftBag",
-            "namePlaceholder",
-            "messagePlaceholder",
-            "subtotal",
-            "copy",
-            "openMessenger",
-            "openZalo",
-            "fine",
-            "toastAdded",
-            "toastCopied",
-            "toastCopyFailed",
-            "toastEmpty",
-            "order"
-          ],
-          "additionalProperties": false
-        },
         "footer": {
           "type": "object",
           "properties": {
@@ -1110,7 +983,7 @@
               "type": "string",
               "minLength": 1
             },
-            "cart": {
+            "zalo": {
               "type": "string",
               "minLength": 1
             }
@@ -1118,7 +991,7 @@
           "required": [
             "call",
             "message",
-            "cart"
+            "zalo"
           ],
           "additionalProperties": false
         },
@@ -1176,7 +1049,6 @@
         "gifts",
         "care",
         "visit",
-        "cart",
         "footer",
         "mobileBar",
         "notFound"

@@ -1,14 +1,16 @@
-# Nhà Có Cây site, served behind the zailabs gateway at https://nhacocay.zailabs.studio
+# Nhà Có Cây site, served behind the zailabs gateway.
 #
-#   Cloudflare ─► cloudflared ─► zailabs gateway ─► client-nhacocay (this)
+#   Cloudflare ─► cloudflared ─► zailabs gateway ─► client-nhacocay          https://nhacocay.zailabs.studio
+#                                                └► client-nhacocay-staging  https://nhacocay-staging.zailabs.studio
 #
 # Needs the zailabs stack running first: it creates the shared `zailabs-edge` network.
-# The gateway routes <slug>.zailabs.studio to the container reachable as `client-<slug>`.
-# No host ports.
+# The gateway routes <slug>.zailabs.studio to the container reachable as `client-<slug>`. No host ports.
 #
-#   docker compose -f deploy/docker-compose.yml up -d --build      # from the repo root
+# Deploy machines don't run this by hand: zailabs/scripts/sync.sh starts it twice, with
+# deploy/prod.env (image :prod) and deploy/staging.env (image :staging). Images are built by CI.
+# See zailabs/docs/deploy.md.
 #
-# On your machine (next to the zailabs local stack):
+# Dev, on your machine next to the zailabs local stack (builds from source):
 #   docker compose --env-file deploy/local.env -f deploy/docker-compose.yml up -d --build
 #   http://nhacocay.zailabs.localhost:8088
 #
@@ -16,7 +18,7 @@ name: nhacocay
 
 services:
   site:
-    image: ${IMAGE_REGISTRY:-ghcr.io/mrzaizai2k}/nhacocay:${IMAGE_TAG:-latest}
+    image: ${IMAGE_REGISTRY:-ghcr.io/mrzaizai2k}/nhacocay:${IMAGE_TAG:-prod}
     build:
       context: ..
       args:
@@ -24,7 +26,7 @@ services:
         VITE_NOINDEX: ${NOINDEX:-true}
         VITE_DEMO: ${DEMO:-true}
         VITE_ZAILABS_URL: ${ZAILABS_URL:-https://zailabs.studio}
-    container_name: client-nhacocay
+    container_name: client-${SLUG:-nhacocay}
     read_only: true
     security_opt:
       - no-new-privileges:true
@@ -41,7 +43,7 @@ services:
     networks:
       zailabs-edge:
         aliases:
-          - client-nhacocay
+          - client-${SLUG:-nhacocay}
     deploy:
       resources:
         limits:

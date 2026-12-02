@@ -1,0 +1,61 @@
+# Production release: points the :prod tag at images CI already built and tested for a commit.
+# Nothing is rebuilt, so production runs exactly what was on staging.
+# Every machine picks it up within ~2 minutes (scripts/sync.sh). Roll back = run this with an older commit.
+name: Promote to production
+
+on:
+  workflow_dispatch:
+    inputs:
+      sha:
+        description: "Commit to release (full or short sha). Empty = newest commit on main."
+        required: false
+        default: ""
+
+permissions:
+  contents: read
+  packages: write
+
+concurrency:
+  group: promote
+  cancel-in-progress: false
+
+env:
+  REGISTRY: ghcr.io/${{ github.repository_owner }}
+  IMAGES: nhacocay
+
+jobs:
+  promote:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          ref: main
+          fetch-depth: 0
+      - name: Resolve commit
+        id: sha
+        env:
+          INPUT_SHA: ${{ inputs.sha }}
+        run: |
+          ref="${INPUT_SHA:-origin/main}"
+          [[ "$ref" =~ ^[0-9a-f]{4,40}$|^origin/main$ ]] || { echo "::error::not a commit sha: $ref"; exit 1; }
+          sha="$(git rev-parse --verify "${ref}^{commit}")"
+          git merge-base --is-ancestor "$sha" origin/main || { echo "::error::$sha is not on main"; exit 1; }
+          echo "sha=$sha" >> "$GITHUB_OUTPUT"
+      - uses: docker/setup-buildx-action@v3
+      - uses: docker/login-action@v3
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+      - name: Tag :prod
+        env:
+          SHA: ${{ steps.sha.outputs.sha }}
+        run: |
+          for img in $IMAGES; do
+            docker buildx imagetools inspect "$REGISTRY/$img:prod-$SHA" >/dev/null \
+              || { echo "::error::$img:prod-$SHA not found. Did CI finish for this commit?"; exit 1; }
+          done
+          for img in $IMAGES; do
+            docker buildx imagetools create -t "$REGISTRY/$img:prod" "$REGISTRY/$img:prod-$SHA"
+          done
+          echo "Production → \`${SHA::7}\` ($(git log -1 --format=%s "$SHA")). Machines sync within ~2 min." >> "$GITHUB_STEP_SUMMARY"

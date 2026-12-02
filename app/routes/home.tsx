@@ -1,7 +1,4 @@
 import type { ComponentType } from "react";
-import { CartDrawer } from "~/cart/CartDrawer";
-import { CartProvider } from "~/cart/cart";
-import { Toast } from "~/cart/Toast";
 import { DemoBar } from "~/components/layout/DemoBar";
 import { MobileBar } from "~/components/layout/MobileBar";
 import { SiteFooter } from "~/components/layout/SiteFooter";
@@ -52,23 +49,19 @@ export default function Home({ loaderData }: Route.ComponentProps) {
   const { text, sections } = loaderData;
   return (
     <ContentProvider value={loaderData}>
-      <CartProvider products={sections.products} giftBagPrice={sections.giftBagPrice}>
-        <a className="skip-link" href="#top">
-          {text.skipLink}
-        </a>
-        <DemoBar />
-        <SiteHeader />
-        <main id="top" tabIndex={-1}>
-          {sections.order.map((id) => {
-            const Section = SECTIONS[id];
-            return <Section key={id} />;
-          })}
-        </main>
-        <SiteFooter />
-        <MobileBar />
-        <CartDrawer />
-        <Toast />
-      </CartProvider>
+      <a className="skip-link" href="#top">
+        {text.skipLink}
+      </a>
+      <DemoBar />
+      <SiteHeader />
+      <main id="top" tabIndex={-1}>
+        {sections.order.map((id) => {
+          const Section = SECTIONS[id];
+          return <Section key={id} />;
+        })}
+      </main>
+      <SiteFooter />
+      <MobileBar />
     </ContentProvider>
   );
 }

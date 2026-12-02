@@ -17,11 +17,20 @@ shop's address, phone and photos (all from the shop's public fanpage).
 | Styling | CSS Modules + tokens (`app/styles/tokens.css`), self-hosted woff2 fonts (Baloo 2, Patrick Hand, Be Vietnam Pro) |
 | Serving | nginx-unprivileged container `client-nhacocay` on the shared `zailabs-edge` network |
 
-## The basket (no checkout)
+## No basket (why)
 
-Visitors pick plants, put them in the basket (kept in `localStorage`), then press
-**Sao chép đơn** to copy the order as text and paste it into Messenger or Zalo. The shop confirms stock
-before the customer pays. Code: `app/cart/` (`cart.tsx` state, `CartDrawer.tsx`, `orderText.ts`).
+The site lists plants and prices only. Each card has a **Hỏi** button that opens the shop's
+Messenger; phones also get Call / Messenger / Zalo at the bottom. There is no basket, order form or
+online payment on purpose.
+
+Under Vietnam's E-commerce Law (122/2025/QH15) and Decree 248/2026/NĐ-CP (in force 1 July 2026),
+a shop's own website that has an **online ordering function** must be notified to the authorities
+(online.gov.vn) before it runs. Cash on delivery still counts. A site that only shows products and
+prices, with contact by phone, Messenger or Zalo, does not need this. A basket with a subtotal looks
+like ordering, so it was removed (it used to live in `app/cart/`, see git history).
+
+**Do not add a basket, order form or checkout back** unless the shop has a business registration
+and has done the notification first.
 
 ## Edit the content (no code changes)
 
@@ -73,14 +82,22 @@ npm run verify     # typecheck → build (validates content) → HTML checks; sa
 
 ## Deploy
 
-The zailabs stack must be running first (it owns the `zailabs-edge` network and the gateway). The
-gateway sends `nhacocay.zailabs.studio` to the container named `client-nhacocay`. zailabs'
-`scripts/v1-up.sh` starts this repo too (it is listed in zailabs `clients.list`).
+Same flow as every zailabs site (details: `zailabs/docs/deploy.md`):
+
+1. Push to `main`. CI tests and builds the images; within about 2 minutes, both deploy machines serve
+   it at **https://nhacocay-staging.zailabs.studio** (always `noindex`).
+2. Check staging, then GitHub → Actions → **Promote to production** (empty sha = newest `main`).
+   About 2 minutes later it is live at https://nhacocay.zailabs.studio.
+   Roll back by promoting an older sha.
+
+Dev on your machine, next to the zailabs local stack (`scripts/v1-up.sh --local` does this for you):
 
 ```bash
-docker compose -f deploy/docker-compose.yml up -d --build                               # production
-docker compose --env-file deploy/local.env -f deploy/docker-compose.yml up -d --build   # local
+docker compose --env-file deploy/local.env -f deploy/docker-compose.yml up -d --build
 # → http://nhacocay.zailabs.localhost:8088
 ```
+
+The gateway sends `<slug>.zailabs.studio` to the container `client-<slug>`. `SLUG` and `IMAGE_TAG` per
+environment are in `deploy/prod.env`, `deploy/staging.env` and `deploy/local.env`.
 
 `docs/original/index.html` is the hand-written single-file demo this site was rebuilt from.

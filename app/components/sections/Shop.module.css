@@ -115,20 +115,22 @@
   font-size: 1.35rem;
   color: var(--green);
 }
-.add {
+.ask {
   flex: none;
-  width: 42px;
-  height: 42px;
-  border-radius: 50%;
-  border: 0;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 40px;
+  padding: 0 14px;
+  border-radius: 999px;
   background: var(--butter);
-  font-size: 1.4rem;
-  font-weight: 700;
-  cursor: pointer;
+  color: var(--ink);
+  font: 700 0.9rem var(--font);
+  text-decoration: none;
   transition: transform 0.15s;
 }
-.add:hover {
-  transform: rotate(90deg);
+.ask:hover {
+  transform: translateY(-2px);
 }
 
 .note {
@@ -169,8 +171,11 @@
   .price {
     font-size: 1.12rem;
   }
-  .add {
-    width: 36px;
+  .ask {
     height: 36px;
+    padding: 0 11px;
+  }
+  .askText {
+    display: none;
   }
 }
